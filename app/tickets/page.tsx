@@ -1,7 +1,8 @@
 import Link from "next/link";
 
-import type { InitialTicketsType } from "../_data/tickets";
-import { initialTickets } from "../_data/tickets";
+import type { InitialTicketsType } from "@/app/_data/tickets";
+import { initialTickets } from "@/app/_data/tickets";
+import { ticketPath } from "@/app/_path/path";
 
 const Page = () => {
   return (
@@ -22,7 +23,7 @@ const TicketList = ({
       {initialTickets.map((el) => (
         <li key={el.id} className="text-lg">
           <h2>{el.title}</h2>
-          <Link href={`tickets/${el.id}`} className="text-sm undeline">
+          <Link href={ticketPath(el.id)} className="text-sm undeline">
             View {el.id}
           </Link>
         </li>
